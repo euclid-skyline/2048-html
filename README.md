@@ -18,10 +18,19 @@ tile worth 2048.
 
 ### Prerequisites
 
-Install a TypeScript compiler compatible with the project's configuration:
+Install [Node.js](https://nodejs.org/), which includes `npm`.
+
+Then install the project dependencies, including the TypeScript 7.1 compiler
+declared in `package.json`:
 
 ```sh
-npm install --global typescript@4.9.5
+npm install
+```
+
+To add or update TypeScript 7.1 explicitly, use:
+
+```sh
+npm install --save-dev typescript@^7.1.2
 ```
 
 ### Build
@@ -29,7 +38,7 @@ npm install --global typescript@4.9.5
 From the project root, compile the TypeScript source:
 
 ```sh
-tsc -p tsconfig.json
+npm run build
 ```
 
 This creates `out/main.js` and its source map.
@@ -65,6 +74,7 @@ Use **Start New Game** to reset the board and score.
 |-- src/
 |   `-- main.ts      # Game state, movement, merging, rendering, and controls
 |-- tsconfig.json    # TypeScript compiler configuration
+|-- package.json     # Build script and TypeScript dependency
 `-- out/             # Generated JavaScript (created by `tsc`)
 ```
 
@@ -80,8 +90,8 @@ The game ends when the board is full and no adjacent tiles can be merged.
 After changing `src/main.ts`, run the compiler again:
 
 ```sh
-tsc -p tsconfig.json
+npm run build
 ```
 
-The compiler configuration uses strict type checking, targets ES6, emits
-CommonJS, and writes generated files to `out/`.
+The project uses TypeScript 7.1. The compiler configuration uses strict type
+checking, targets ES6, emits CommonJS, and writes generated files to `out/`.
